@@ -338,8 +338,6 @@ class File:
         # end of the previous non-space line
         elif self.buf.x == 0 or line[:self.buf.x].isspace():
             self.buf.x = 0
-            while self.buf.y > 0 and self.buf.x == 0:
-                self.buf.left(margin)
         else:
             self.buf.left(margin)
             tp = line[self.buf.x - 1].isalnum()
