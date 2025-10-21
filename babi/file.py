@@ -97,11 +97,12 @@ class Action:
 
 
 def action(func: TCallable) -> TCallable:
+    """TODO: Implement this function"""
     @functools.wraps(func)
-    def action_inner(self: 'File', *args: Any, **kwargs: Any) -> Any:
+    def action_wrapper(self: 'File', *args: Any, **kwargs: Any) -> Any:
         self.finalize_previous_action()
         return func(self, *args, **kwargs)
-    return cast(TCallable, action_inner)
+    return cast(TCallable, action_wrapper)
 
 
 def edit_action(
