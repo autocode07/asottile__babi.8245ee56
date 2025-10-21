@@ -495,8 +495,7 @@ class Screen:
                 self.file.filename = filename
 
         if os.path.isfile(self.file.filename):
-            with open(self.file.filename, encoding='UTF-8', newline='') as f:
-                *_, sha256 = get_lines(f)
+            pass
         else:
             sha256 = hashlib.sha256(b'').hexdigest()
 
